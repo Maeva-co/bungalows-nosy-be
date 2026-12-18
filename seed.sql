@@ -17,3 +17,36 @@ INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adulte
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-02-16', '2026-02-19', 3, 1, 'CONFIRMEE', 712500, 18000, 214000, '2026-01-10'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-05-11', '2026-05-14', 4, 0, 'CONFIRMEE', 855000, 24000, 257000, '2026-04-01'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-09-07', '2026-09-10', 4, 2, 'CONFIRMEE', 1125000, 24000, 338000, '2026-08-01');
+
+ INSERT INTO remise (min_nuits, pourcentage) VALUES
+(1, 0),
+(7, 10),
+(14, 15);
+
+
+-- Types de saisons
+INSERT INTO type_saison (id, nom, pourcentage) VALUES
+(1, 'Haute', 150),
+(2, 'Moyenne', 120),
+(3, 'Basse', 100);
+
+-- Périodes des saisons
+INSERT INTO saison (date_debut, date_fin, id_type_saison) VALUES
+-- Haute saison
+('07-15', '09-15', 1),
+('12-15', '01-05', 1),
+
+-- Moyenne saison
+('05-01', '07-14', 2),
+('09-16', '11-30', 2),
+
+-- Basse saison
+('01-06', '04-30', 3),
+('12-01', '12-14', 3);
+
+
+-- Majorations du week-end
+INSERT INTO majoration (jour_semaine, pourcentage) VALUES
+(5, 120), -- Vendredi
+(6, 120); -- Samedi
+

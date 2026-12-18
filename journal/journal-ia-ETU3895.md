@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RANDRIAMANJATO Nomenjanahary Elie
+**Numéro étudiant :** ETU3895
+**Binôme avec :** RATOMBONTSOA Maeva (ETU4117)
 
 ## Règle
 
@@ -19,9 +19,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h30 | chatGPT free | explication du chevauchement | gardée | - | - | `1e46fef` |
+| 2 | 13h10 | chatGPT free | éclaircir la remise + analyse si mon idee est bon | gardée | ajouster les nom des tables | - | `62832e2` |
+| 3 | 15h02 | chatGPT free | explique la difference de celle du remise calculer par nombre de nuits + generation SQL| gardée | formattage | - | `42c5e1d` |
+| 4 | 15h25 | chatGPT free | syntaxe pour choisir entre 2 nombre et priorise l'un (max()) | gardée | - | - | `3f53b8e` |
+| 5 | 15h55 | chatGPT free | éclaircir a propos du taxe | gardée | - | - | `ca5f8ee` |
+| 6 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 

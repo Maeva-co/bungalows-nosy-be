@@ -38,3 +38,35 @@ CREATE TABLE reservation (
     CHECK (depart > arrivee)
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
+
+CREATE TABLE remise (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    min_nuits INTEGER NOT NULL,
+    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    CHECK (min_nuits >= 1)
+);
+
+
+-- Types de saisons
+CREATE TABLE type_saison (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL UNIQUE,
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
+);
+
+-- Périodes des saisons
+CREATE TABLE saison (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date_debut TEXT NOT NULL,
+    date_fin TEXT NOT NULL,
+    id_type_saison INTEGER NOT NULL,
+    FOREIGN KEY (id_type_saison) REFERENCES type_saison(id)
+);
+
+-- Majorations selon le jour de la semaine
+CREATE TABLE majoration (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    jour_semaine INTEGER NOT NULL UNIQUE CHECK (jour_semaine BETWEEN 1 AND 7),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
+);
+
