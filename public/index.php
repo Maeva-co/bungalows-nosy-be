@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -56,7 +57,7 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 Flight::route('POST /devis', ['Devis', 'index']);
 //   POST /reserver       enregistre la réservation
-Flight::route('POST /reserver', ['Reservation', ]);
+Flight::route('POST /reserver', [Reservation::class, 'reserver']);
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
