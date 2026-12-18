@@ -24,7 +24,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 15h02 | chatGPT free | explique la difference de celle du remise calculer par nombre de nuits + generation SQL| gardée | formattage | - | `42c5e1d` |
 | 4 | 15h25 | chatGPT free | syntaxe pour choisir entre 2 nombre et priorise l'un (max()) | gardée | - | - | `3f53b8e` |
 | 5 | 15h55 | chatGPT free | éclaircir a propos du taxe | gardée | - | - | `ca5f8ee` |
-| 6 | | | | | | | |
+| 6 | 16h55 | chatGPT free | generation de code qui appelle les fonction precedente pour la reservation | modifiée | formattage | - | `2b01d6b` |
 
 ## Bilan personnel (trois à cinq lignes)
 
