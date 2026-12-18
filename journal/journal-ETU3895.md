@@ -22,6 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 |18/12 13h59| 2 | calcul remise(R8) | `62832e2` | | |
 | 3 |18/12 15h20 | 2 | calcul remise de fidelite(R9) | `42c5e1d` | | |
 | 4 |18/12 15h50 | 2 | choix entre la remise(R10) | `3f53b8e` | | |
+| 5 |18/12 16h12 | 2 | calcul Taxe | `ca5f8ee` |
+| 6 |18/12 16h39 | 2 | calcul acompte | `aac661b` |  |  |
 
 ## Relectures croisées
 
