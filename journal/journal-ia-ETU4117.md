@@ -22,7 +22,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 12:15 | ChatGPT | Guide moi pour faire les verifications des dates | Modifiee | structure de code, suppression de ce qui n'est pas utile | lecture et comprehension, jeu d'essai | 9b68050 |
 | 2 | 13:00 | ChatGPT | Comment implementer la verification de capacite | Gardee |  | lecture, jeu d'essai | 36d032e |
 | 3 | 13:30 | ChatGPT | Guide moi pour implementer la verification du duree de sejour | Gardee | | legere relecture, jeu d'essai | aff1a98 |
-| 4 | | | | | | | |
+| 4 | 14:00 | ChatGPT | Guide moi pour implementer la tarification selon les saisons, sachant que mes tables concernees sont les suivantes | Modifiee | structure de code | relecture, jeu d'essai | |
 | 5 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
