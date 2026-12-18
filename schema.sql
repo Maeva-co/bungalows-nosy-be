@@ -39,6 +39,13 @@ CREATE TABLE reservation (
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
 
+CREATE TABLE remise (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    min_nuits   INTEGER NOT NULL,
+    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    CHECK (min_nuits >= 1)
+);
+
 
 -- Types de saisons
 CREATE TABLE type_saison (

@@ -12,19 +12,28 @@ final class Reservation
     public function reserver()
     {
         // Vérifier la disponibilite
+        // $erreurs = $this->checkDisponibilite($idBungalow, $arrivee, $depart);
+        // if (!empty($erreurs)) {
+            
+        //     return;
+        // }
+        // Les dates sont disponibles : continuer la réservation
 
     }
 
-    public function checkDisponibilite(int $idBungalow, string $arrivee, string $depart): bool {
-        $db = Base::ouvrir();
+    public function checkDisponibilite(int $idBungalow, string $arrivee, string $depart): array
+    {
+        $erreurs = [];
 
         // Vérifier les dates
         $dateArrivee = Dates::lire($arrivee);
         $dateDepart = Dates::lire($depart);
 
         if ($dateArrivee === null || $dateDepart === null || $dateDepart <= $dateArrivee) {
-            return false;
+            return ["Les dates sont invalides."];
         }
+
+        $db = Base::ouvrir();
 
         // Vérifier que le bungalow existe
         $stmt = $db->prepare(
@@ -33,7 +42,7 @@ final class Reservation
         $stmt->execute(['idBungalow' => $idBungalow]);
 
         if ((int) $stmt->fetchColumn() === 0) {
-            return false;
+            return ["Le bungalow n'existe pas."];
         }
 
         // Vérifier les réservations confirmées
@@ -52,13 +61,12 @@ final class Reservation
         ]);
 
         if ((int) $stmt->fetchColumn() > 0) {
-            return false;
+            $erreurs[] = "Le bungalow est déjà réservé pour ces dates.";
         }
 
         // Vérifier les périodes de fermeture
         $stmt = $db->prepare(
-            'SELECT COUNT(*)
-            FROM fermeture
+            'SELECT COUNT(*) FROM fermeture
             WHERE id_bungalow = :idBungalow
             AND debut < :depart
             AND fin > :arrivee'
@@ -71,9 +79,9 @@ final class Reservation
         ]);
 
         if ((int) $stmt->fetchColumn() > 0) {
-            return false;
+            $erreurs[] = "Le bungalow est fermé pour ces dates.";
         }
 
-        return true;
+        return $erreurs;
     }
 }

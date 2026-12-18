@@ -18,6 +18,11 @@ INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adulte
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-05-11', '2026-05-14', 4, 0, 'CONFIRMEE', 855000, 24000, 257000, '2026-04-01'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-09-07', '2026-09-10', 4, 2, 'CONFIRMEE', 1125000, 24000, 338000, '2026-08-01');
 
+ INSERT INTO remise (min_nuits, pourcentage) VALUES
+(1, 0),
+(7, 10),
+(14, 15);
+
 
 -- Types de saisons
 INSERT INTO type_saison (id, nom, pourcentage) VALUES
