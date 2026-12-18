@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binôme :** Maeva RATOMBONTSOA (A) et Elie RANRDIAMANJATO Nomenjanahary (B)
 **Groupe / classe :**
 
 ## Répartition du travail
