@@ -7,13 +7,14 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | R1 | |
 | 2 | | |
 | 3 | | |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+- Validation.php: classe dediee pour la validation de la demande
 
 ## Cas limites repérés (au moins 5)
 
