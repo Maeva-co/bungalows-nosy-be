@@ -57,7 +57,8 @@ function devis(): void
     $jour = jourDuFormulaire();
 
     $db = Base::ouvrir();
-    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    // $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
     $requete->execute([$saisie['id_bungalow']]);
     $bungalow = $requete->fetch();
 
@@ -81,13 +82,35 @@ function devis(): void
         $saisie['depart'],
         $saisie['adultes']
     );
+    $erreurs = array_merge($erreurs, $erreursDuree);
 
-$erreurs = array_merge($erreurs, $erreursDuree);
+    // Préparer les informations du devis
+    $detail = [];
+    $lignes = [];
+
+    // Calculer les prix uniquement si les validations sont réussies
+    if (empty($erreurs) && $bungalow !== false) {
+        // Calculer le prix de chaque nuit
+        $detail = \Bungalows\Tarification::detailNuits(
+            $db,
+            $saisie['arrivee'],
+            $saisie['depart'],
+            (int) $bungalow['prix_base']
+        );
+
+        // Calculer le total du séjour
+        $total = 0;
+        foreach ($detail as [$nuit, $prix]) {
+            $total += $prix;
+        }
+
+        $lignes[] = ['Total des nuits', $total];
+    }
 
     $resultat = [
         'erreurs' => $erreurs,
-        'lignes' => [],
-        'detail' => [],
+        'lignes' => $lignes,
+        'detail' => $detail,
         'reservable' => empty($erreurs)
     ];
 
