@@ -70,3 +70,15 @@ CREATE TABLE majoration (
     pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
 );
 
+
+-- Barème des pénalités d'annulation
+CREATE TABLE penalite_annulation (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    haute_saison INTEGER NOT NULL CHECK (haute_saison IN (0, 1)),
+    jours_min INTEGER NOT NULL CHECK (jours_min >= 0),
+    jours_max INTEGER,
+    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    CHECK (jours_max IS NULL OR jours_max >= jours_min),
+    UNIQUE (haute_saison, jours_min)
+);
+

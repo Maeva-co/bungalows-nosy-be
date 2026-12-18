@@ -191,6 +191,80 @@ function devis(): void
     ]);
 }
 
+function annuler(string $id): void
+{
+    $db = Base::ouvrir();
+
+    // 1. Rechercher la réservation
+    $requete = $db->prepare(
+        "SELECT * FROM reservation WHERE id = ?"
+    );
+
+    $requete->execute([(int) $id]);
+
+    $reservation = $requete->fetch();
+
+    // 2. Vérifier que la réservation existe
+    if ($reservation === false) {
+        page([
+            'message' => [
+                'type' => 'erreur',
+                'texte' => 'Réservation introuvable.'
+            ]
+        ]);
+        return;
+    }
+
+    // 3. Vérifier que la réservation est encore confirmée
+    if ($reservation['statut'] !== 'CONFIRMEE') {
+        page([
+            'message' => [
+                'type' => 'erreur',
+                'texte' => 'Cette réservation est déjà annulée.'
+            ]
+        ]);
+        return;
+    }
+
+    // 4. Récupérer la date d'annulation
+    $jour = jourDuFormulaire();
+
+    // 5. Calculer la pénalité
+    $calcul = \Bungalows\Annulation::calculerPenalite(
+        $db,
+        $jour,
+        $reservation['arrivee'],
+        (int) $reservation['net'],
+        (int) $reservation['verse']
+    );
+
+    // 6. Enregistrer l'annulation
+    $requete = $db->prepare(
+        "UPDATE reservation
+         SET statut = 'ANNULEE',
+             penalite = :penalite,
+             remboursement = :remboursement,
+             annulee_le = :date
+         WHERE id = :id
+         AND statut = 'CONFIRMEE'"
+    );
+
+    $requete->execute([
+        'penalite' => $calcul['penalite'],
+        'remboursement' => $calcul['remboursement'],
+        'date' => $jour,
+        'id' => (int) $id
+    ]);
+
+    // 7. Afficher le résultat
+    page([
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée avec succès.'
+        ]
+    ]);
+}
+
 
 
 Flight::route('GET /', fn() => page());
@@ -202,5 +276,8 @@ Flight::route('POST /devis', 'devis');
 //   POST /reserver       enregistre la réservation
 Flight::route('POST /reserver', [Reservation::class, 'reserver']);
 //   POST /annuler/@id    annule une réservation
+
+Flight::route('POST /annuler/@id', 'annuler');
+
 
 Flight::start();
