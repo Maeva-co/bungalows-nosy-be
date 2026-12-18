@@ -76,6 +76,14 @@ function devis(): void
         $erreurs = array_merge($erreurs, $erreursCapacite);
     }
 
+    $erreursDuree = \Bungalows\Validation::verifierDuree(
+        $saisie['arrivee'],
+        $saisie['depart'],
+        $saisie['adultes']
+    );
+
+$erreurs = array_merge($erreurs, $erreursDuree);
+
     $resultat = [
         'erreurs' => $erreurs,
         'lignes' => [],
