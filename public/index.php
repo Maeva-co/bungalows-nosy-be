@@ -84,6 +84,17 @@ function devis(): void
     );
     $erreurs = array_merge($erreurs, $erreursDuree);
 
+    // Vérifier la durée minimale du séjour
+    if (empty($erreurs)) {
+        $erreursSejour = \Bungalows\Validation::verifierSejourMinimal(
+            $db,
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+        $erreurs = array_merge($erreurs, $erreursSejour);
+    }
+
+
     // Préparer les informations du devis
     $detail = [];
     $lignes = [];
