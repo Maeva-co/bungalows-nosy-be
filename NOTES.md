@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | R1, R3, R4 | R2 |
 | 2 | R5, R6, R7 | R8, R9|
-| 3 | R13 | |
+| 3 | R13, R14 | |
 
 ## Architecture choisie
 

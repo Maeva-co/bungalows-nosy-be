@@ -26,7 +26,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 5 | 15h00 | ChatGPT | Guide moi pour implementer la tarification selon la nuit, sachant que la table concernee est majoration | Gardee |  | relecture, jeu d'essai | d99add9 |
 | 6 | 15h35 | ChatGPT | Guide moi pour implementer le sejour minimal selon la saison/date | Modifiee | structure de code, ajout d'importation | jeu d'essai, relecture | 9f5b2cb |
 | 7 | 16h | ChatGPT | Guide moi pour implementer les penalites d'annulations | Gardee | | relecture et jeu d'essai | 3b34749 |
-| 8 | 16h40 | ChatGPT | Guide moi pout implementer la verification haute saison | Gardee | | relecture, jeu d'essai | |
+| 8 | 16h40 | ChatGPT | Guide moi pout implementer la verification haute saison | Gardee | | relecture, jeu d'essai | 612313f |
 
 ## Bilan personnel (trois à cinq lignes)
 
