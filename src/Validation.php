@@ -60,4 +60,27 @@ final class Validation
         return $erreurs;
     }
 
+
+    public static function verifierDuree(string $arrivee, string $depart, int $adultes): array {
+        $erreurs = [];
+
+        if ($adultes < 1) {
+            $erreurs[] = "Le séjour doit comporter au moins un adulte.";
+        }
+
+        $a = Dates::lire($arrivee);
+        $d = Dates::lire($depart);
+
+        // Calculer la durée seulement si les deux dates sont valides
+        if ($a !== null && $d !== null && $depart > $arrivee) {
+            $nuits = Dates::ecartJours($arrivee, $depart);
+            if ($nuits > 30) {
+                $erreurs[] = "La durée du séjour ne peut pas dépasser 30 nuits.";
+            }
+        }
+
+        return $erreurs;
+    }
+
+
 }

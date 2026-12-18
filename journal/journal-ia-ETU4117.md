@@ -19,9 +19,11 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 12:15 | ChatGPT | Guide moi pour faire les verififcations des dates | Modifiee | structure de code, suppression de ce qui n'est pas utile | lecture et comprehension, jeu d'essai | 9b68050 |
+| 1 | 12:15 | ChatGPT | Guide moi pour faire les verifications des dates | Modifiee | structure de code, suppression de ce qui n'est pas utile | lecture et comprehension, jeu d'essai | 9b68050 |
 | 2 | 13:00 | ChatGPT | Comment implementer la verification de capacite | Gardee |  | lecture, jeu d'essai | 36d032e |
-| 3 | | | | | | | |
+| 3 | 13:30 | ChatGPT | Guide moi pour implementer la verification du duree de sejour | Gardee | | legere relecture, jeu d'essai | aff1a98 |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 

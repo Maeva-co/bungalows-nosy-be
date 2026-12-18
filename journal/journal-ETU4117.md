@@ -18,9 +18,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 12:45 | 1 | Ajout validation des dates | 9b68050 | nouvelle demande avec date arrivee apres date depart et date arrivee dans le passe | Il y a deja un affichage prevu pour les erreurs dans acceuil |
-| 2 | 13:10 | 1 | Ajout de la verification de la capacite | 36d032e | nouvelle demande: bungalow Ylang, adultes 2, enfants 4 | |
-| 3 | | | | | | |
+| 1 | 18/12 12:45 | 1 | Ajout validation des dates | 9b68050 | nouvelle demande avec date arrivee apres date depart et date arrivee dans le passe | Il y a deja un affichage prevu pour les erreurs dans acceuil |
+| 2 | 18/12 13:20 | 1 | Ajout de la verification de la capacite | 36d032e | nouvelle demande: bungalow Ylang, adultes 2, enfants 4 | |
+| 3 | 18/12 13:40 | 1 | Ajout de la verification de la duree de sejour | aff1a98 | nouvelle demande: 1-aucun adulte, 2- duree de sejour>30| |
+| 4 | | | | | | |
+| 5 | | | | | | |
 
 ## Relectures croisées
 
