@@ -50,3 +50,22 @@ INSERT INTO majoration (jour_semaine, pourcentage) VALUES
 (5, 120), -- Vendredi
 (6, 120); -- Samedi
 
+
+-- Pénalités hors haute saison
+INSERT INTO penalite_annulation
+(haute_saison, jours_min, jours_max, pourcentage)
+VALUES
+(0, 14, NULL, 0),
+(0, 7, 13, 30),
+(0, 2, 6, 70),
+(0, 0, 1, 100);
+
+-- Pénalités en haute saison
+INSERT INTO penalite_annulation
+(haute_saison, jours_min, jours_max, pourcentage)
+VALUES
+(1, 28, NULL, 0),
+(1, 14, 27, 30),
+(1, 4, 13, 70),
+(1, 0, 3, 100);
+
