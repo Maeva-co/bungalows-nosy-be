@@ -23,8 +23,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 13h40 | 1 | Ajout de la verification de la duree de sejour | aff1a98 | nouvelles demandes: 1-aucun adulte, 2- duree de sejour>30| |
 | 4 | 18/12 14h40 | 2 | Ajout des tables saison et type_saison; implementation des pourcentages impactant la tarification selon les saisons | b082de3 | nouvelles demandes: 10 au 12 janvier 2027, 14 au 17 juillet 2027, 4 au 7 janvier 2027 | |
 | 5 | 18/12 15h20 | 2 | Ajout de la tarification selon la nuit | d99add9 | nouvelles demandes: bungalow Ylang -> nuit du lundi 12 juillet 2027, vendredi 16 juillet 2027, jeudi 15 juillet 2027, samedi 17 juillet 2027 | |
-| 7 | 18/12 15h50 | 2 | Ajout de la condition de sejour minimal selon la date/saison | 9f5b2cb | nouvelles demandes: 10 au 12 fevrier 2027 acceptee; 15 au 17 juillet 2027 refusee; 15 au 18 juillet 2027 acceptee; 23 au 27 decembre 2027 refusee; 23 au 28 decembre 2027 acceptee | |
-| 6 | | | | | | |
+| 6 | 18/12 15h50 | 2 | Ajout de la condition de sejour minimal selon la date/saison | 9f5b2cb | nouvelles demandes: 10 au 12 fevrier 2027 acceptee; 15 au 17 juillet 2027 refusee; 15 au 18 juillet 2027 acceptee; 23 au 27 decembre 2027 refusee; 23 au 28 decembre 2027 acceptee | |
+| 7 | 18/12 16h30 | 3 | Ajout de penalite sur les annulations |  | Annulation reservation n6 avec penalite, reservation n10 penalite 0 | |
+| 8 | | | | | | |
 
 ## Relectures croisées
 

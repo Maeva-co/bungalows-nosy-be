@@ -25,13 +25,14 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 14h00 | ChatGPT | Guide moi pour implementer la tarification selon les saisons, sachant que mes tables concernees sont les suivantes | Modifiee | structure de code | relecture, jeu d'essai | b082de3 |
 | 5 | 15h00 | ChatGPT | Guide moi pour implementer la tarification selon la nuit, sachant que la table concernee est majoration | Gardee |  | relecture, jeu d'essai | d99add9 |
 | 6 | 15h35 | ChatGPT | Guide moi pour implementer le sejour minimal selon la saison/date | Modifiee | structure de code, ajout d'importation | jeu d'essai, relecture | 9f5b2cb |
-| 7 |  |  |  | | | | |
+| 7 | 16h | ChatGPT | Guide moi pour implementer les penalites d'annulations | Gardee | | relecture et jeu d'essai | |
+| 8 |  |  |  | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : j'ai remarque qu'il avait mis les parametres (pourcentage saison) directement dans le code qu'il m'avait suggere quand je lui ai dit de me guider pour cette regle. Du coup, j'ai explique que je voulais que ce soit parametrable et lui ai envoye pour qu'il adapte sa reponse.
 2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R1
 
 ## Déclaration
 
