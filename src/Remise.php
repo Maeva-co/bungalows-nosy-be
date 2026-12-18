@@ -6,7 +6,7 @@ namespace Bungalows;
 
 final class Remise
 {
-    public function calculerRemiseLongueDuree(int $nuits, int $sousTotal): int
+    public function calculerRemiseLongueDuree(int $nuits): int
     {
         $db = Base::ouvrir();
 
@@ -22,7 +22,7 @@ final class Remise
 
         $pourcentage = $result ? (int) $result['pourcentage'] : 0;
 
-        return intdiv($sousTotal * $pourcentage + 50, 100);
+        return $pourcentage;
     }
 
 
@@ -84,5 +84,15 @@ final class Remise
         }
 
         return $pourcentage;
+    }
+
+
+    public function calculerMeilleurPourcentage(int $nuits, string $email, string $arrivee, string $depart, string $aujourdHui): int {
+        $pourcentageLongueDuree = $this->calculerRemiseLongueDuree($nuits);
+
+        $pourcentageFidelite = $this->calculerRemiseFidelite($email, $arrivee, $depart, $aujourdHui);
+
+        // En cas d'égalité, la longue durée est prioritaire.
+        return max($pourcentageLongueDuree, $pourcentageFidelite);
     }
 }
