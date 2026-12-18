@@ -19,10 +19,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 12:45 | 1 | Ajout validation des dates | 9b68050 | nouvelle demande avec date arrivee apres date depart et date arrivee dans le passe | Il y a deja un affichage prevu pour les erreurs dans acceuil |
-| 2 | 18/12 13:20 | 1 | Ajout de la verification de la capacite | 36d032e | nouvelle demande: bungalow Ylang, adultes 2, enfants 4 | |
+| 2 | 18/12 13:20 | 1 | Ajout de la verification de la capacite | 36d032e | nouvelle demande: bungalow Ylang -> adultes 2, enfants 4 | |
 | 3 | 18/12 13:40 | 1 | Ajout de la verification de la duree de sejour | aff1a98 | nouvelles demandes: 1-aucun adulte, 2- duree de sejour>30| |
 | 4 | 18/12 14:40 | 2 | Ajout des tables saison et type_saison; implementation des pourcentages impactant la tarification selon les saisons | b082de3 | nouvelles demandes: 10 au 12 janvier 2027, 14 au 17 juillet 2027, 4 au 7 janvier 2027 | |
-| 5 | | | | | | |
+| 5 | 18/12 15:20 | 2 | Ajout de la tarification selon la nuit |  | nouvelles demandes: bungalow Ylang -> nuit du lundi 12 juillet 2027, vendredi 16 juillet 2027, jeudi 15 juillet 2027, samedi 17 juillet 2027 | |
+| 6 | | | | | | |
 
 ## Relectures croisées
 

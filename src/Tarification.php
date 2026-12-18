@@ -44,9 +44,19 @@ final class Tarification
 
 
     public static function prixNuit(PDO $db, string $nuit, int $prixBase): int {
-        $pourcentage = self::pourcentageSaison($db, $nuit);
-        return intdiv($prixBase * $pourcentage + 50, 100);
+        // Récupérer le pourcentage de saison
+        $pourcentageSaison = self::pourcentageSaison($db, $nuit);
+
+        // Récupérer le pourcentage de majoration 
+        $pourcentageMajoration = self::pourcentageMajoration($db, $nuit);
+
+        // Calculer le prix final avec les deux coefficients
+        $prix = $prixBase * $pourcentageSaison * $pourcentageMajoration;
+
+        // Arrondir à l'ariary le plus proche (0,5 vers le haut)
+        return intdiv($prix + 5000, 10000);
     }
+
 
 
     public static function detailNuits(PDO $db, string $arrivee, string $depart, int $prixBase): array {
@@ -64,5 +74,39 @@ final class Tarification
 
         return $detail;
     }
+
+
+
+
+    public static function pourcentageMajoration(PDO $db, string $nuit): int {
+        // Lire la date
+        $date = Dates::lire($nuit);
+
+        if ($date === null) {
+            throw new \InvalidArgumentException("Date invalide : $nuit");
+        }
+
+        // Récupérer le numéro du jour (1 = lundi, 7 = dimanche)
+        $jourSemaine = (int) $date->format('N');
+
+        // Chercher si ce jour possède une majoration
+        $requete = $db->prepare(
+            'SELECT pourcentage
+            FROM majoration
+            WHERE jour_semaine = ?'
+        );
+
+        $requete->execute([$jourSemaine]);
+
+        $pourcentage = $requete->fetchColumn();
+
+        // Si aucune majoration n'est définie, utiliser 100 %
+        if ($pourcentage === false) {
+            return 100;
+        }
+
+        return (int) $pourcentage;
+    }
+
 
 }
