@@ -21,7 +21,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11h30 | chatGPT free | explication du chevauchement | gardée | - | - | `1e46fef` |
 | 2 | 13h10 | chatGPT free | éclaircir la remise + analyse si mon idee est bon | gardée | ajouster les nom des tables | - | `62832e2` |
-| 3 | | | | | | | |
+| 3 | 15h02 | chatGPT free | explique la difference de celle du remise calculer par nombre de nuits + generation SQL| gardée | formattage | - | `42c5e1d` |
+| 4 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
