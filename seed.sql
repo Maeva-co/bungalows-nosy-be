@@ -43,3 +43,10 @@ INSERT INTO saison (date_debut, date_fin, id_type_saison) VALUES
 -- Basse saison
 ('01-06', '04-30', 3),
 ('12-01', '12-14', 3);
+
+
+-- Majorations du week-end
+INSERT INTO majoration (jour_semaine, pourcentage) VALUES
+(5, 120), -- Vendredi
+(6, 120); -- Samedi
+

@@ -62,3 +62,11 @@ CREATE TABLE saison (
     id_type_saison INTEGER NOT NULL,
     FOREIGN KEY (id_type_saison) REFERENCES type_saison(id)
 );
+
+-- Majorations selon le jour de la semaine
+CREATE TABLE majoration (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    jour_semaine INTEGER NOT NULL UNIQUE CHECK (jour_semaine BETWEEN 1 AND 7),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
+);
+
