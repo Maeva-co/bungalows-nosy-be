@@ -43,4 +43,21 @@ final class Validation
 
         return $erreurs;
     }
+
+
+    public static function verifierCapacite(int $adultes, int $enfants, int $capacite): array {
+        $erreurs = [];
+
+        $placesOccupees = $adultes + intdiv($enfants + 1, 2);
+
+        // Vérifier si la capacité est dépassée
+        if ($placesOccupees > $capacite) {
+            $erreurs[] = "La capacité du bungalow est dépassée. "
+                . "Il peut accueillir $capacite personnes, "
+                . "mais votre demande nécessite $placesOccupees places.";
+        }
+
+        return $erreurs;
+    }
+
 }
