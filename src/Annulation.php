@@ -11,32 +11,36 @@ final class Annulation
      * Récupère le pourcentage de pénalité selon le nombre de jours
      * avant l'arrivée (R13 : hors haute saison).
      */
-    public static function pourcentagePenalite(
-        PDO $db,
-        int $joursAvant
-    ): int {
-
+    /**
+ * Récupère le pourcentage de pénalité selon le nombre de jours
+ * et le type de saison.
+ */
+    public static function pourcentagePenalite(PDO $db, int $joursAvant, bool $hauteSaison): int {
         $requete = $db->prepare(
             'SELECT pourcentage
-             FROM penalite_annulation
-             WHERE haute_saison = 0
-             AND jours_min <= :jours
-             AND (jours_max IS NULL OR jours_max >= :jours)
-             LIMIT 1'
+            FROM penalite_annulation
+            WHERE haute_saison = :haute_saison
+            AND jours_min <= :jours
+            AND (jours_max IS NULL OR jours_max >= :jours)
+            LIMIT 1'
         );
 
-        $requete->execute(['jours' => $joursAvant]);
+        $requete->execute([
+            'haute_saison' => $hauteSaison ? 1 : 0,
+            'jours' => $joursAvant
+        ]);
 
         $pourcentage = $requete->fetchColumn();
 
         if ($pourcentage === false) {
             throw new \RuntimeException(
-                "Aucun barème de pénalité trouvé pour $joursAvant jours."
+                "Aucun barème trouvé pour $joursAvant jours."
             );
         }
 
         return (int) $pourcentage;
     }
+
 
 
     public static function calculerPenalite(PDO $db, string $dateAnnulation, string $arrivee, int $net, int $verse): array {
@@ -60,10 +64,18 @@ final class Annulation
         }
 
         // Récupérer le pourcentage correspondant (R13)
+        $hauteSaison = self::estHauteSaison(
+            $db,
+            $arrivee
+        );
+
+        // Récupérer le pourcentage correspondant
         $pourcentage = self::pourcentagePenalite(
             $db,
-            $joursAvant
+            $joursAvant,
+            $hauteSaison
         );
+
 
         // Calculer la pénalité sur le montant net
         // Arrondi à l'ariary le plus proche (0,5 vers le haut)
@@ -86,4 +98,15 @@ final class Annulation
             'reste_du' => $resteDu
         ];
     }
+
+
+    public static function estHauteSaison(PDO $db, string $arrivee): bool {
+        $pourcentage = Tarification::pourcentageSaison(
+            $db,
+            $arrivee
+        );
+
+        return $pourcentage === 150;
+    }
+
 }
