@@ -45,3 +45,20 @@ CREATE TABLE remise (
     pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
     CHECK (min_nuits >= 1)
 );
+
+
+-- Types de saisons
+CREATE TABLE type_saison (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL UNIQUE,
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
+);
+
+-- Périodes des saisons
+CREATE TABLE saison (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date_debut TEXT NOT NULL,
+    date_fin TEXT NOT NULL,
+    id_type_saison INTEGER NOT NULL,
+    FOREIGN KEY (id_type_saison) REFERENCES type_saison(id)
+);

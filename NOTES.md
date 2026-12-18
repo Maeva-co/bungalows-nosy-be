@@ -1,14 +1,14 @@
 # Notes du binôme
 
 **Binôme :** Maeva RATOMBONTSOA (A) et Elie RANRDIAMANJATO Nomenjanahary (B)
-**Groupe / classe :**
+**Groupe / classe :** B / P18
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | R1, R3, R4 | R2 |
-| 2 | | |
+| 2 | R5 | |
 | 3 | | |
 
 ## Architecture choisie
@@ -21,6 +21,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
 | 1 | | | | |
+| 2 | | | | |
 
 ## Table de décision de l'annulation
 
