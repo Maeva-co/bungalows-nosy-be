@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 12:45 | 1 | Ajout validation des dates | f03c31e | nouvelle demande avec date arrivee apres date depart et date arrivee dans le passe | |
-| 2 | | | | | | |
+| 2 | 13:10 | 1 | Ajout de la verification de la capacite | | nouvelle demande: bungalow Ylang, adultes 2, enfants 4 | |
 | 3 | | | | | | |
 
 ## Relectures croisées

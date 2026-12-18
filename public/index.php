@@ -55,11 +55,25 @@ function devis(): void
     $saisie = demande();
     $jour = jourDuFormulaire();
 
+    $db = Base::ouvrir();
+    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $requete->execute([$saisie['id_bungalow']]);
+    $bungalow = $requete->fetch();
+
     $erreurs = \Bungalows\Validation::verifierDates(
         $saisie['arrivee'],
         $saisie['depart'],
         $jour
     );
+
+    if ($bungalow !== false) {
+        $erreursCapacite = \Bungalows\Validation::verifierCapacite(
+            $saisie['adultes'],
+            $saisie['enfants'],
+            (int) $bungalow['capacite']
+        );
+        $erreurs = array_merge($erreurs, $erreursCapacite);
+    }
 
     $resultat = [
         'erreurs' => $erreurs,
