@@ -23,7 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 13:00 | ChatGPT | Comment implementer la verification de capacite | Gardee |  | lecture, jeu d'essai | 36d032e |
 | 3 | 13:30 | ChatGPT | Guide moi pour implementer la verification du duree de sejour | Gardee | | legere relecture, jeu d'essai | aff1a98 |
 | 4 | 14:00 | ChatGPT | Guide moi pour implementer la tarification selon les saisons, sachant que mes tables concernees sont les suivantes | Modifiee | structure de code | relecture, jeu d'essai | b082de3 |
-| 5 | 15:00 | ChatGPT | Guide moi pour implementer la tarification selon la nuit, sachant que la table concernee est majoration | Gardee | | relecture, jeu d'essai | |
+| 5 | 15:00 | ChatGPT | Guide moi pour implementer la tarification selon la nuit, sachant que la table concernee est majoration | Gardee | | relecture, jeu d'essai | d99add9 |
 | 6 |  |  |  | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
